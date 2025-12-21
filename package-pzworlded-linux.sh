@@ -182,7 +182,7 @@ find "${WORLD_ED_DIR}" -name "*.bak" -delete || true
 # Copy README into package root
 echo "Copying README..."
 if [ -f "${SCRIPT_DIR}/README.md" ]; then
-    cp "${SCRIPT_DIR}/README.md" "${PACKAGE_DIR}/README.md"
+    cp "${SCRIPT_DIR}/README.md" "${PACKAGE_DIR}/PZWorldEd/README.md"
     echo "  - README.md (at package root)"
 else
     echo "  - WARNING: README.md not found"
