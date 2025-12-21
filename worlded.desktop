@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=PZWorldEd
+Comment=Project Zomboid World Editor
+Exec=PZWorldEd.sh %F
+TryExec=PZWorldEd.sh
+Icon=icons/worlded.png
+MimeType=application/x-pzworlded-pzw;
+Categories=Development;Utility;
+Terminal=false
+StartupNotify=true

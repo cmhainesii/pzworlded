@@ -82,15 +82,6 @@ if [ -d "${BUILD_DIR}/lib" ]; then
     fi
 fi
 
-# Set RPATH on the main binary so it finds bundled libs without relying on LD_LIBRARY_PATH
-if command -v patchelf >/dev/null 2>&1; then
-    echo "Setting RPATH on PZWorldEd..."
-    patchelf --set-rpath '$ORIGIN/../lib' "${WORLD_ED_DIR}/bin/PZWorldEd" || \
-        echo "  - WARNING: patchelf failed to set RPATH"
-else
-    echo "  - NOTE: patchelf not found; launcher still sets LD_LIBRARY_PATH"
-fi
-
 # Try to copy Qt plugins from common system locations into bin/plugins
 echo "Copying Qt plugins..."
 QT_PLUGIN_PATHS=(
@@ -147,6 +138,43 @@ if [ -d "${SCRIPT_DIR}/docs" ]; then
     echo "  - Documentation files"
 fi
 
+# Copy desktop entry and MIME definition for .pzw
+echo "Copying desktop entry and MIME definition..."
+if [ -f "${SCRIPT_DIR}/worlded.desktop" ]; then
+    cp "${SCRIPT_DIR}/worlded.desktop" "${WORLD_ED_DIR}/worlded.desktop"
+    echo "  - worlded.desktop"
+else
+    echo "  - WARNING: worlded.desktop not found (skipping)"
+fi
+if [ -f "${SCRIPT_DIR}/share/mime/packages/worlded-pzw.xml" ]; then
+    mkdir -p "${WORLD_ED_DIR}/mime/packages"
+    cp "${SCRIPT_DIR}/share/mime/packages/worlded-pzw.xml" "${WORLD_ED_DIR}/mime/packages/"
+    echo "  - mime/packages/worlded-pzw.xml"
+else
+    echo "  - WARNING: share/mime/packages/worlded-pzw.xml not found (skipping)"
+fi
+
+# Copy simple user installer script
+echo "Copying installer script..."
+if [ -f "${SCRIPT_DIR}/install-worlded-linux.sh" ]; then
+    cp "${SCRIPT_DIR}/install-worlded-linux.sh" "${WORLD_ED_DIR}/install.sh"
+    chmod +x "${WORLD_ED_DIR}/install.sh"
+    echo "  - install.sh"
+else
+    echo "  - WARNING: install-worlded-linux.sh not found (skipping)"
+fi
+
+# Copy application icon
+echo "Copying application icon..."
+ICON_SRC_32="${SCRIPT_DIR}/src/editor/images/worlded-icon-32.png"
+if [ -f "${ICON_SRC_32}" ]; then
+    mkdir -p "${WORLD_ED_DIR}/icons"
+    cp "${ICON_SRC_32}" "${WORLD_ED_DIR}/icons/worlded.png"
+    echo "  - icons/worlded.png"
+else
+    echo "  - WARNING: ${ICON_SRC_32} not found (skipping)"
+fi
+
 # Clean backup files
 echo "Cleaning up backup files..."
 find "${WORLD_ED_DIR}" -name "*.bak" -delete || true
@@ -179,6 +207,12 @@ echo "  │   └── *.so*"
 echo "  ├── config/"
 echo "  │   └── WorldDefaults.txt MapToPNG.txt"
 echo "  ├── docs/"
+echo "  ├── mime/"
+echo "  │   └── packages/worlded-pzw.xml"
+echo "  ├── icons/"
+echo "  │   └── worlded.png"
+echo "  ├── worlded.desktop"
+echo "  ├── install.sh"
 echo "  └── PZWorldEd.sh (launcher)"
 echo ""
 echo "To test:"
