@@ -1,3 +1,9 @@
+This is my fork of Drazion's Unofficail Build 42 Mapping Tools for Project Zomboid
+This repo is used to create Linux binary release packages.
+
+- Tourian @ PZ Unnoficial Mapping Discord
+
+
 About PZWorldEd
 -------------------------------------------------------------------------------
 
